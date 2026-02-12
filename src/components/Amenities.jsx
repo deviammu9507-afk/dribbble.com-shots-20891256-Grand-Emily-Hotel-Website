@@ -1,71 +1,71 @@
-import AnimatedSection from './AnimatedSection';
 import { motion } from 'framer-motion';
 
 const AMENITIES = [
     {
-        icon: 'SPA',
-        title: 'Grand Spa',
-        desc: 'Rejuvenate your senses with bespoke botanical treatments.',
-        image: 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&q=80&w=1200',
+        icon: '(01)',
+        title: 'Signature Spa',
+        desc: 'Botanical infusions and sensory rituals designed for deep restoration.',
+        image: 'https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&q=80&w=1200',
     },
     {
-        icon: 'DINE',
-        title: 'Table Emily',
-        desc: 'A Michelin-starred odyssey of seasonal flavors.',
+        icon: '(02)',
+        title: 'Vynnyky Dining',
+        desc: 'An exploration of local terroir through avant-garde culinary techniques.',
         image: 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&q=80&w=1200',
     },
     {
-        icon: 'POOL',
-        title: 'Sky Pool',
-        desc: 'Swim in the clouds with panoramic horizon views.',
+        icon: '(03)',
+        title: 'Infinity Pool',
+        desc: 'A serene aquatic sanctuary overlooking the ancient sycamore atrium.',
         image: 'https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?auto=format&fit=crop&q=80&w=1200',
     },
 ];
 
 export default function Amenities() {
     return (
-        <section className="py-32 bg-beige text-charcoal overflow-hidden" id="amenities">
-            <div className="container px-6 md:px-12">
-                <AnimatedSection className="text-center mb-24">
-                    <p className="text-[10px] uppercase tracking-[0.4em] text-gold-dark mb-6 font-semibold">Exquisite Facilities</p>
-                    <h2 className="font-serif text-5xl md:text-7xl mb-10 leading-tight">Curated <span className="italic font-light">Experiences</span></h2>
-                    <div className="w-24 h-[1px] bg-gold-dark/30 mx-auto" />
-                </AnimatedSection>
+        <section className="py-32 bg-black-rich text-white overflow-hidden" id="amenities">
+            <div className="container px-8 md:px-16">
+                <div className="flex flex-col md:flex-row justify-between items-end mb-24 gap-8">
+                    <div className="max-w-2xl">
+                        <h3 className="text-[9px] uppercase tracking-[0.4em] text-white/40 mb-8">Refined Facilities</h3>
+                        <h2 className="text-5xl md:text-7xl font-serif leading-tight">
+                            BEYOND <br />
+                            <span className="italic font-light">EXCELLENCE</span>
+                        </h2>
+                    </div>
+                    <p className="text-white/60 text-sm max-w-xs leading-relaxed uppercase tracking-widest font-light">
+                        Each facility at Emily Hotel is a curated experience of luxury and tranquility.
+                    </p>
+                </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
                     {AMENITIES.map((amenity, i) => (
-                        <AmenityCard key={amenity.title} amenity={amenity} delay={i * 0.2} />
+                        <motion.div
+                            key={amenity.title}
+                            initial={{ opacity: 0, y: 30 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 1, delay: i * 0.2 }}
+                            className="group relative h-[600px] overflow-hidden"
+                        >
+                            <div className="absolute inset-0 bg-black-rich/20 group-hover:bg-black-rich/40 transition-colors z-10" />
+                            <img
+                                src={amenity.image}
+                                alt={amenity.title}
+                                className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"
+                            />
+
+                            <div className="absolute inset-0 z-20 p-10 flex flex-col justify-end">
+                                <span className="text-[9px] uppercase tracking-[0.4em] text-white/60 mb-4">{amenity.icon}</span>
+                                <h4 className="text-3xl font-serif text-white mb-6 uppercase tracking-wider">{amenity.title}</h4>
+                                <div className="h-[1px] w-12 bg-white/40 group-hover:w-full transition-all duration-700 mb-6" />
+                                <p className="text-sm text-white/70 font-light leading-relaxed opacity-0 group-hover:opacity-100 transition-all duration-700">
+                                    {amenity.desc}
+                                </p>
+                            </div>
+                        </motion.div>
                     ))}
                 </div>
             </div>
         </section>
-    );
-}
-
-function AmenityCard({ amenity, delay }) {
-    return (
-        <AnimatedSection
-            delay={delay}
-            className="group relative h-[600px] overflow-hidden rounded-sm cursor-pointer shadow-2xl"
-        >
-            <div className="absolute inset-0 bg-charcoal/30 group-hover:bg-charcoal/50 transition-colors duration-1000 z-10" />
-            <motion.img
-                whileHover={{ scale: 1.1 }}
-                transition={{ duration: 2, ease: [0.22, 1, 0.36, 1] }}
-                src={amenity.image}
-                alt={amenity.title}
-                className="absolute inset-0 w-full h-full object-cover"
-                loading="lazy"
-            />
-
-            <div className="absolute inset-0 z-20 flex flex-col justify-end p-10 text-white translate-y-8 group-hover:translate-y-0 transition-transform duration-1000">
-                <div className="text-gold/80 text-[10px] uppercase tracking-[0.3em] font-medium mb-4">{amenity.icon}</div>
-                <h3 className="font-serif text-3xl mb-4">{amenity.title}</h3>
-                <div className="w-12 h-[1px] bg-white/40 mb-6 group-hover:w-full transition-all duration-1000" />
-                <p className="text-white/70 text-sm font-light leading-relaxed opacity-0 group-hover:opacity-100 transition-all duration-1000 delay-200">
-                    {amenity.desc}
-                </p>
-            </div>
-        </AnimatedSection>
     );
 }

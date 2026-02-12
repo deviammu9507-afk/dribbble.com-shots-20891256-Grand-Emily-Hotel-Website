@@ -1,58 +1,87 @@
-import AnimatedSection from './AnimatedSection';
 import { motion } from 'framer-motion';
 
-const STATS = [
-    { number: '150+', label: 'Luxury Suites' },
-    { number: '45', label: 'Legacy of Excellence' },
-    { number: '5★', label: 'Bespoke Experience' },
+const IMAGES = [
+    "https://images.unsplash.com/photo-1582719478237-afcb355ce47b?auto=format&fit=crop&q=80&w=1200", // Bedroom
+    "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&q=80&w=1200", // Lounge
+    "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&q=80&w=1200", // Spa/Bath
+    "https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&q=80&w=1200", // Room detail
 ];
 
 export default function Overview() {
     return (
-        <section className="py-32 bg-charcoal text-beige overflow-hidden relative" id="overview">
-            <div className="container px-6 md:px-12">
-                <div className="flex flex-col lg:flex-row items-center gap-20 lg:gap-32">
-
-                    {/* Text Column */}
-                    <div className="w-full lg:w-1/2">
-                        <AnimatedSection>
-                            <p className="text-[10px] uppercase tracking-[0.4em] text-gold mb-8 font-medium">Timeless Legacy</p>
-                            <h2 className="font-serif text-5xl md:text-7xl mb-10 leading-[1.1]">
-                                A Sanctuary of <br />
-                                <span className="italic font-light text-white/95">Refined Living</span>
+        <section className="py-32 bg-beige overflow-hidden" id="overview">
+            <div className="container px-8 md:px-16">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-24 items-center">
+                    {/* Left: Text Content */}
+                    <div className="flex flex-col gap-12">
+                        <motion.div
+                            initial={{ opacity: 0, y: 20 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 1 }}
+                        >
+                            <h3 className="text-[10px] uppercase tracking-[0.4em] text-primary-dark/60 mb-8">About the resort</h3>
+                            <h2 className="text-5xl md:text-7xl font-serif text-primary-dark mb-10 leading-tight">
+                                AN OASIS OF <br />
+                                REFINED CALM
                             </h2>
-                            <div className="w-24 h-[1px] bg-gold/40 mb-12" />
-                            <p className="text-beige/70 text-lg md:text-xl leading-relaxed font-light mb-16 max-w-xl">
-                                Nestled in the heart of the city, The Grand Emily has been a beacon
-                                of refined hospitality for over four decades. Our architectural
-                                masterpiece combines historical grandeur with modern minimalism.
+                            <div className="h-[1px] w-24 bg-primary-dark/20 mb-12" />
+                            <p className="text-primary-dark/80 text-lg leading-relaxed font-light max-w-md">
+                                Experience the harmony of contemporary design and timeless luxury. Every space at Emily Hotel is crafted to evoke a sense of tranquility and inspiration.
                             </p>
+                        </motion.div>
 
-                            <div className="flex gap-16 border-t border-white/5 pt-12">
-                                {STATS.map((stat) => (
-                                    <div key={stat.label}>
-                                        <div className="font-serif text-4xl text-gold mb-3">{stat.number}</div>
-                                        <div className="text-[9px] uppercase tracking-[0.3em] text-beige/50 font-medium">{stat.label}</div>
-                                    </div>
-                                ))}
-                            </div>
-                        </AnimatedSection>
+                        {/* Quote/Subtext */}
+                        <motion.div
+                            initial={{ opacity: 0 }}
+                            whileInView={{ opacity: 1 }}
+                            transition={{ duration: 1, delay: 0.5 }}
+                            className="pl-8 border-l border-primary-dark/10"
+                        >
+                            <p className="text-primary-dark/60 italic text-base leading-relaxed">
+                                "We wanted to create a place where the air feels different—where the architecture itself becomes a form of hospitality."
+                            </p>
+                            <span className="block mt-4 text-[9px] uppercase tracking-widest text-primary-dark/40 font-bold">— YOD Group, Architects</span>
+                        </motion.div>
                     </div>
 
-                    {/* Image Column */}
-                    <div className="w-full lg:w-1/2 relative group">
-                        <AnimatedSection delay={0.3} className="relative z-10 overflow-hidden">
-                            <motion.img
-                                whileHover={{ scale: 1.05 }}
-                                transition={{ duration: 1.5, ease: [0.22, 1, 0.36, 1] }}
-                                src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&q=80&w=1920"
-                                alt="Elegant hotel lobby"
-                                className="w-full h-[700px] object-cover rounded-sm shadow-3xl brightness-90 group-hover:brightness-100 transition-all duration-1000"
-                                loading="lazy"
-                            />
-                            {/* Decorative Frame */}
-                            <div className="absolute -top-6 -right-6 w-full h-full border-[0.5px] border-gold/20 -z-10 group-hover:top-0 group-hover:right-0 transition-all duration-1000" />
-                        </AnimatedSection>
+                    {/* Right: Image Collage */}
+                    <div className="relative h-[600px] md:h-[800px]">
+                        <div className="grid grid-cols-2 grid-rows-2 gap-4 h-full">
+                            <motion.div
+                                initial={{ opacity: 0, scale: 0.9 }}
+                                whileInView={{ opacity: 1, scale: 1 }}
+                                transition={{ duration: 1.2 }}
+                                className="col-span-1 row-span-1 overflow-hidden"
+                            >
+                                <img src={IMAGES[0]} alt="Interior 1" className="w-full h-full object-cover" />
+                            </motion.div>
+                            <motion.div
+                                initial={{ opacity: 0, scale: 0.9 }}
+                                whileInView={{ opacity: 1, scale: 1 }}
+                                transition={{ duration: 1.2, delay: 0.2 }}
+                                className="col-span-1 row-span-2 overflow-hidden"
+                            >
+                                <img src={IMAGES[1]} alt="Interior 2" className="w-full h-full object-cover" />
+                            </motion.div>
+                            <motion.div
+                                initial={{ opacity: 0, scale: 0.9 }}
+                                whileInView={{ opacity: 1, scale: 1 }}
+                                transition={{ duration: 1.2, delay: 0.4 }}
+                                className="col-span-1 row-span-1 overflow-hidden"
+                            >
+                                <img src={IMAGES[2]} alt="Interior 3" className="w-full h-full object-cover" />
+                            </motion.div>
+                        </div>
+
+                        {/* Overlapping floating image */}
+                        <motion.div
+                            initial={{ opacity: 0, x: 20 }}
+                            whileInView={{ opacity: 1, x: 0 }}
+                            transition={{ duration: 1, delay: 0.6 }}
+                            className="absolute -bottom-10 -left-10 w-1/2 h-1/3 shadow-2xl overflow-hidden hidden md:block"
+                        >
+                            <img src={IMAGES[3]} alt="Interior 4" className="w-full h-full object-cover" />
+                        </motion.div>
                     </div>
                 </div>
             </div>

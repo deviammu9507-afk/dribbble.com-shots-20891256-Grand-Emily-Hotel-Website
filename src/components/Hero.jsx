@@ -1,129 +1,79 @@
-import { useEffect, useRef } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { motion } from 'framer-motion';
 
-gsap.registerPlugin(ScrollTrigger);
-
 export default function Hero() {
-    const heroRef = useRef(null);
-    const bgRef = useRef(null);
-    const textRef = useRef(null);
-
-    useEffect(() => {
-        const ctx = gsap.context(() => {
-            // Parallax background with subtle zoom out
-            gsap.fromTo(bgRef.current,
-                { scale: 1.2, yPercent: 0 },
-                {
-                    scale: 1,
-                    yPercent: 15,
-                    ease: 'none',
-                    scrollTrigger: {
-                        trigger: heroRef.current,
-                        start: 'top top',
-                        end: 'bottom top',
-                        scrub: true
-                    }
-                }
-            );
-
-            // Text fade out and move up on scroll
-            gsap.to(textRef.current, {
-                opacity: 0,
-                y: -100,
-                ease: 'power1.inOut',
-                scrollTrigger: {
-                    trigger: heroRef.current,
-                    start: 'top top',
-                    end: 'center top',
-                    scrub: true
-                }
-            });
-        }, heroRef);
-
-        return () => ctx.revert();
-    }, []);
-
     return (
-        <section ref={heroRef} className="relative h-screen w-full overflow-hidden" id="hero">
-            {/* Background Image Container */}
-            <div
-                ref={bgRef}
-                className="absolute inset-0 z-0 h-full w-full"
-            >
+        <section className="relative h-screen w-full flex flex-col items-center justify-center overflow-hidden bg-black-rich">
+            {/* Background Image */}
+            <div className="absolute inset-0 z-0">
                 <img
-                    src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&q=80&w=1920"
-                    alt="Grand Emily Hotel exterior"
-                    className="h-full w-full object-cover brightness-[0.6] scale-110"
-                    loading="eager"
+                    src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&q=80&w=2000"
+                    alt="Grand Emily Hotel Interior"
+                    className="h-full w-full object-cover brightness-[0.5]"
                 />
-                <div className="absolute inset-0 bg-gradient-to-b from-charcoal/40 via-transparent to-charcoal" />
+                <div className="absolute inset-0 bg-gradient-to-b from-black-rich/20 via-transparent to-black-rich/60" />
             </div>
 
             {/* Content */}
-            <div ref={textRef} className="relative z-10 h-full flex flex-col items-center justify-center text-center px-4 pt-20">
-                <motion.div
+            <div className="relative z-10 text-center px-4 max-w-6xl">
+                <motion.h1
                     initial={{ opacity: 0, y: 30 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1], delay: 0.5 }}
+                    transition={{ duration: 1.5, ease: [0.22, 1, 0.36, 1] }}
+                    className="text-white text-6xl md:text-8xl lg:text-[10rem] font-serif tracking-tight leading-none"
                 >
-                    <p className="text-gold text-xs md:text-sm uppercase tracking-[0.5em] mb-8 font-medium">
-                        Welcome to a sanctuary of refinement
-                    </p>
-                    <h1 className="font-serif text-6xl md:text-8xl lg:text-[10rem] text-beige mb-8 leading-[1.1] tracking-tight">
-                        GRAND <span className="italic font-light">EMILY</span>
-                    </h1>
+                    GRAND EMILY HOTEL
+                </motion.h1>
+            </div>
 
-                    <div className="flex items-center justify-center gap-6 mb-12">
-                        <div className="w-12 h-[1px] bg-gold/50" />
-                        <p className="text-beige/60 text-sm md:text-base uppercase tracking-[0.3em] font-light">
-                            Hotel & Residences
-                        </p>
-                        <div className="w-12 h-[1px] bg-gold/50" />
-                    </div>
-                </motion.div>
-
-                {/* Booking Bar */}
+            {/* Booking Bar Wrapper */}
+            <div className="absolute bottom-16 md:bottom-24 left-0 w-full px-8 md:px-16 z-20">
                 <motion.div
-                    initial={{ opacity: 0, y: 40 }}
+                    initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1], delay: 0.8 }}
-                    className="bg-charcoal/40 backdrop-blur-xl p-2 rounded-full border border-white/10 flex flex-wrap md:flex-nowrap items-center gap-1 shadow-3xl max-w-4xl w-full mx-auto"
+                    transition={{ duration: 1, delay: 0.5 }}
+                    className="max-w-7xl mx-auto"
                 >
-                    <div className="flex-1 px-8 py-4 border-r border-white/5 text-left cursor-pointer hover:bg-white/5 transition-colors rounded-l-full group">
-                        <span className="block text-[10px] uppercase tracking-[0.2em] text-gold/80 mb-1.5 group-hover:text-gold">Arrival</span>
-                        <div className="text-sm text-beige font-medium">Oct 24, 2026</div>
+                    <div className="flex flex-wrap md:flex-nowrap items-center bg-white/5 backdrop-blur-md border border-white/10 rounded-sm overflow-hidden">
+                        <div className="flex-1 min-w-[150px] p-6 border-b md:border-b-0 md:border-r border-white/10 group cursor-pointer hover:bg-white/5 transition-colors">
+                            <span className="block text-[9px] uppercase tracking-[0.3em] text-white/50 mb-2">Dates</span>
+                            <div className="flex items-center justify-between">
+                                <span className="text-white text-xs font-light tracking-widest">Select dates</span>
+                                <span className="text-white/30 text-[10px]">▼</span>
+                            </div>
+                        </div>
+
+                        <div className="flex-1 min-w-[150px] p-6 border-b md:border-b-0 md:border-r border-white/10 group cursor-pointer hover:bg-white/5 transition-colors">
+                            <span className="block text-[9px] uppercase tracking-[0.3em] text-white/50 mb-2">Rooms</span>
+                            <div className="flex items-center justify-between">
+                                <span className="text-white text-xs font-light tracking-widest">2 Rooms</span>
+                                <span className="text-white/30 text-[10px]">▼</span>
+                            </div>
+                        </div>
+
+                        <div className="flex-1 min-w-[150px] p-6 border-b md:border-b-0 md:border-r border-white/10 group cursor-pointer hover:bg-white/5 transition-colors">
+                            <span className="block text-[9px] uppercase tracking-[0.3em] text-white/50 mb-2">Adults / Children</span>
+                            <div className="flex items-center justify-between">
+                                <span className="text-white text-xs font-light tracking-widest">2 / 1</span>
+                                <span className="text-white/30 text-[10px]">▼</span>
+                            </div>
+                        </div>
+
+                        <button className="w-full md:w-auto px-12 py-6 bg-white/10 hover:bg-white text-white hover:text-black-rich text-[11px] uppercase tracking-[0.4em] font-medium transition-all group">
+                            <span className="flex items-center justify-center gap-4">
+                                Let's Go
+                                <span className="text-xl transition-transform group-hover:translate-x-2">→</span>
+                            </span>
+                        </button>
                     </div>
-                    <div className="flex-1 px-8 py-4 border-r border-white/5 text-left cursor-pointer hover:bg-white/5 transition-colors group">
-                        <span className="block text-[10px] uppercase tracking-[0.2em] text-gold/80 mb-1.5 group-hover:text-gold">Departure</span>
-                        <div className="text-sm text-beige font-medium">Oct 29, 2026</div>
-                    </div>
-                    <div className="flex-1 px-8 py-4 border-r border-white/5 text-left cursor-pointer hover:bg-white/5 transition-colors group">
-                        <span className="block text-[10px] uppercase tracking-[0.2em] text-gold/80 mb-1.5 group-hover:text-gold">Guests</span>
-                        <div className="text-sm text-beige font-medium">2 Adults, 1 Room</div>
-                    </div>
-                    <button className="bg-beige text-charcoal px-10 py-5 rounded-full text-[11px] uppercase tracking-[0.2em] font-bold hover:bg-white transition-all hover:scale-[1.02] active:scale-95 ml-2 shadow-lg">
-                        Let's Go
-                    </button>
                 </motion.div>
             </div>
 
-            {/* Scroll Indicator */}
-            <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 0.5 }}
-                transition={{ duration: 1, delay: 2 }}
-                className="absolute bottom-12 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-4"
-            >
-                <div className="w-[1px] h-24 bg-gradient-to-b from-gold/50 to-transparent relative overflow-hidden">
-                    <motion.div
-                        animate={{ y: [0, 96] }}
-                        transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-                        className="absolute top-0 left-0 w-full h-1/3 bg-white/40"
-                    />
-                </div>
-            </motion.div>
+            {/* Description Text at bottom */}
+            <div className="absolute bottom-4 left-0 w-full px-8 md:px-16 hidden md:block">
+                <p className="text-white/40 text-[9px] md:text-[10px] leading-relaxed max-w-3xl mx-auto text-center font-light tracking-wider uppercase">
+                    Grand Emily Hotel is part of the new Emily Resort in Vynnyky town near Lviv. The large-scale installation with the hung-up sycamore in the hotel atrium is the iconic image of the whole complex. Hotel guests can lie on a round leather pouf in the hall and get a unique emotional experience of contemplating the tree from under its roots.
+                </p>
+            </div>
         </section>
     );
 }

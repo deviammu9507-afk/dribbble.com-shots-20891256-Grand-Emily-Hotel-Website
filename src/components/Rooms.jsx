@@ -1,58 +1,62 @@
-import { useEffect, useRef } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import AnimatedSection from './AnimatedSection';
-
-gsap.registerPlugin(ScrollTrigger);
+import { motion } from 'framer-motion';
 
 const ROOMS = [
     {
-        title: "Signature Ocean Sky Suite",
-        price: "Private Terrace • Infinity Bath",
-        image: "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&q=80&w=1920",
-        description: "Experience the pinnacle of coastal living with 270-degree floor-to-ceiling panoramic views of the Pacific horizon."
+        title: "Signature Suite",
+        desc: "A harmonious blend of organic textures and minimalist design, offering an unparalleled sense of space.",
+        image: "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&q=80&w=1200",
     },
     {
-        title: "The Emily Royal Penthouse",
-        price: "Private Pool • Personal Butler",
-        image: "https://images.unsplash.com/photo-1582719478250-c89cae4df85b?auto=format&fit=crop&q=80&w=1920",
-        description: "An expansive sanctuary occupying the entire top floor, featuring a private climate-controlled pool and dedicated concierge staff."
+        title: "Presidential Loft",
+        desc: "The pinnacle of luxury, featuring panoramic views and bespoke furniture crafted from reclaimed sycamore.",
+        image: "https://images.unsplash.com/photo-1582719478237-afcb355ce47b?auto=format&fit=crop&q=80&w=1200",
     }
 ];
 
 export default function Rooms() {
-    const containerRef = useRef(null);
-
     return (
-        <section ref={containerRef} id="rooms" className="py-32 bg-charcoal text-beige overflow-hidden">
-            <div className="container px-6 md:px-12">
-                <AnimatedSection className="text-center mb-28">
-                    <p className="text-[10px] uppercase tracking-[0.5em] text-gold mb-6 font-medium">Accommodations</p>
-                    <h2 className="text-5xl md:text-8xl font-serif mb-10 leading-none">Stay in <span className="italic font-light">Sublime</span> Comfort</h2>
-                    <div className="w-32 h-[1px] bg-gold/30 mx-auto" />
-                </AnimatedSection>
+        <section className="py-32 bg-beige overflow-hidden" id="rooms">
+            <div className="container px-8 md:px-16">
+                <div className="mb-24">
+                    <h3 className="text-[9px] uppercase tracking-[0.4em] text-primary-dark/60 mb-6 font-medium">Accommodations</h3>
+                    <h2 className="text-5xl md:text-8xl font-serif text-primary-dark tracking-tight leading-none">
+                        REFINED <br />
+                        <span className="italic font-light">SANCTUARIES</span>
+                    </h2>
+                </div>
 
-                <div className="space-y-48">
-                    {ROOMS.map((room, index) => (
-                        <div key={index} className={`flex flex-col lg:flex-row gap-20 items-center ${index % 2 === 1 ? 'lg:flex-row-reverse' : ''}`}>
-                            <div className="w-full lg:w-3/5 h-[600px] overflow-hidden relative group rounded-sm shadow-3xl">
-                                <div className="room-image-parallax absolute inset-0 w-full h-[140%] -top-[20%] bg-cover bg-center brightness-90 transition-all duration-1000 group-hover:brightness-100"
-                                    style={{ backgroundImage: `url(${room.image})` }} />
-                                <div className="absolute inset-0 bg-gradient-to-t from-charcoal/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-1000" />
-                            </div>
+                <div className="flex flex-col gap-32">
+                    {ROOMS.map((room, i) => (
+                        <div
+                            key={room.title}
+                            className={`flex flex-col md:flex-row items-center gap-16 ${i % 2 === 1 ? 'md:flex-row-reverse' : ''}`}
+                        >
+                            <motion.div
+                                initial={{ opacity: 0, x: i % 2 === 0 ? -50 : 50 }}
+                                whileInView={{ opacity: 1, x: 0 }}
+                                transition={{ duration: 1.2 }}
+                                className="w-full md:w-3/5 aspect-[16/9] overflow-hidden"
+                            >
+                                <img src={room.image} alt={room.title} className="w-full h-full object-cover grayscale-[0.2] hover:grayscale-0 transition-all duration-1000" />
+                            </motion.div>
 
-                            <AnimatedSection delay={0.2} className="w-full lg:w-2/5 text-center lg:text-left">
-                                <h3 className="text-4xl font-serif mb-6 leading-tight">{room.title}</h3>
-                                <div className="flex items-center justify-center lg:justify-start gap-4 mb-8">
-                                    <div className="w-8 h-[1px] bg-gold" />
-                                    <p className="text-gold text-[10px] uppercase tracking-[0.3em] font-medium">{room.price}</p>
+                            <motion.div
+                                initial={{ opacity: 0, y: 30 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                transition={{ duration: 1, delay: 0.3 }}
+                                className="w-full md:w-2/5 flex flex-col gap-8"
+                            >
+                                <h4 className="text-4xl font-serif text-primary-dark uppercase tracking-widest">{room.title}</h4>
+                                <p className="text-primary-dark/70 text-base leading-relaxed font-light">
+                                    {room.desc}
+                                </p>
+                                <div className="flex items-center gap-6">
+                                    <div className="h-[1px] w-12 bg-primary-dark/20" />
+                                    <button className="text-[10px] uppercase tracking-[0.3em] font-bold text-primary-dark hover:text-primary-light transition-colors">
+                                        View Details
+                                    </button>
                                 </div>
-                                <p className="text-beige/60 text-lg leading-relaxed mb-12 font-light max-w-md mx-auto lg:mx-0">{room.description}</p>
-                                <button className="group relative overflow-hidden border border-white/10 px-12 py-5 text-[10px] uppercase tracking-[0.3em] font-bold transition-all duration-500 hover:border-white">
-                                    <span className="relative z-10 transition-colors duration-500 group-hover:text-charcoal">Details</span>
-                                    <div className="absolute inset-0 bg-white translate-y-full group-hover:translate-y-0 transition-transform duration-500" />
-                                </button>
-                            </AnimatedSection>
+                            </motion.div>
                         </div>
                     ))}
                 </div>

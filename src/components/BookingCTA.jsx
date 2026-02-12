@@ -1,39 +1,37 @@
-import AnimatedSection from './AnimatedSection';
+import { motion } from 'framer-motion';
 
 export default function BookingCTA() {
     return (
-        <section className="relative py-48 bg-charcoal overflow-hidden" id="booking">
-            <div className="absolute inset-0 z-0">
-                <img
-                    src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&q=80&w=1920"
-                    alt="Grand Emily at night"
-                    className="w-full h-full object-cover brightness-[0.2]"
-                />
+        <section className="relative py-48 bg-black-rich overflow-hidden" id="booking">
+            <div className="absolute inset-0 opacity-10">
+                <svg viewBox="0 0 1000 1000" className="w-full h-full text-white">
+                    <circle cx="500" cy="500" r="450" fill="none" stroke="currentColor" strokeWidth="0.2" />
+                    <circle cx="500" cy="500" r="400" fill="none" stroke="currentColor" strokeWidth="0.1" />
+                </svg>
             </div>
 
-            <div className="container relative z-10 px-6 md:px-12">
-                <AnimatedSection className="flex flex-col items-center text-center">
-                    <p className="text-[10px] uppercase tracking-[0.5em] text-gold mb-10 font-semibold">Reservations</p>
-                    <h2 className="font-serif text-6xl md:text-9xl text-beige mb-12 leading-tight">
-                        Begin Your <br /> <span className="italic font-light text-white">Odyssey</span>
+            <div className="container relative z-10 px-8 flex flex-col items-center text-center">
+                <motion.div
+                    initial={{ opacity: 0, scale: 0.95 }}
+                    whileInView={{ opacity: 1, scale: 1 }}
+                    transition={{ duration: 1.5 }}
+                    className="max-w-4xl"
+                >
+                    <h3 className="text-[10px] uppercase tracking-[0.5em] text-white/40 mb-12 font-medium tracking-widest">Reservations</h3>
+                    <h2 className="text-6xl md:text-9xl font-serif text-white mb-16 leading-tight tracking-tighter">
+                        DISCOVER <br />
+                        <span className="italic font-light">GRAND EMILY</span>
                     </h2>
 
-                    <div className="w-32 h-[1px] bg-gold/40 mb-16" />
-
-                    <p className="max-w-xl text-xl text-beige/60 font-light mb-16 leading-relaxed">
-                        Allow us to curate an experience that transcends the ordinary.
-                        Your journey into unparalleled refinement begins here.
-                    </p>
-
-                    <div className="flex flex-col md:flex-row gap-8">
-                        <button className="bg-beige text-charcoal px-14 py-6 text-[11px] uppercase tracking-[0.3em] font-bold hover:bg-white hover:scale-105 transition-all duration-500 shadow-3xl">
-                            Reserve Your Stay
+                    <div className="flex flex-col md:flex-row gap-8 justify-center">
+                        <button className="px-16 py-6 bg-white text-black-rich text-[11px] uppercase tracking-[0.4em] font-bold hover:bg-white/90 transition-all rounded-sm">
+                            Book Your Stay
                         </button>
-                        <button className="bg-transparent border border-white/10 text-beige px-14 py-6 text-[11px] uppercase tracking-[0.3em] font-bold hover:bg-white/5 hover:border-white transition-all duration-500">
-                            Contact Concierge
+                        <button className="px-16 py-6 border border-white/20 text-white text-[11px] uppercase tracking-[0.4em] font-bold hover:bg-white/10 transition-all rounded-sm">
+                            Contact Us
                         </button>
                     </div>
-                </AnimatedSection>
+                </motion.div>
             </div>
         </section>
     );
